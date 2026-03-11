@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esercitazioni Analisi di Bilancio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE - Arte Bianca Style */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cabin', sans-serif;
+            background-color: #eaf2f8; /* Fondino derivato da #aed6f1 per staccare le schede */
+            color: #2e2e2e;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: #34495e; /* Tassativo per i titoli */
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p, li, td {
+            color: #2e2e2e; /* Tassativo per i testi */
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* INTESTAZIONE */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background-color: #c0392b;
+            color: #eaf2f8; 
+            font-family: 'Cabin', sans-serif;
+            font-weight: 700;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 2px solid #34495e;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SCHEDE (CARD) */
+        .card {
+            background-color: #ffffff;
+            border: 3px solid #34495e; /* Bordo singolo e definito */
+            border-radius: 12px; /* Angoli smussati */
+            margin-bottom: 60px;
+            overflow: hidden; 
+        }
+
+        .card-inner {
+            display: flex;
+        }
+
+        .card-band-red {
+            width: 16px;
+            background-color: #c0392b;
+            border-right: 2px solid #34495e;
+            flex-shrink: 0;
+        }
+        
+        .card-band-purple {
+            width: 16px;
+            background-color: #d2b4de; /* Uso del viola come accento/fascia */
+            border-right: 2px solid #34495e;
+            flex-shrink: 0;
+        }
+
+        .card-content {
+            padding: 40px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            border-bottom: 2px solid #aed6f1;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+        }
+
+        /* TABELLE */
+        .table-container {
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            background-color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+        }
+
+        th, td {
+            border-bottom: 1px solid #34495e;
+            padding: 14px 20px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #aed6f1; /* Colore palette, testo scuro */
+            color: #34495e;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        td {
+            border-right: 1px solid #34495e;
+        }
+
+        td:last-child, th:last-child {
+            border-right: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .row-total {
+            background-color: #f7dd73;
+            font-weight: 700;
+        }
+
+        .row-total td {
+            color: #34495e;
+        }
+
+        .sub-item {
+            padding-left: 40px;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+
+        .table-title {
+            background-color: #ffffff;
+            color: #c0392b;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            padding: 15px 20px;
+            border-bottom: 2px solid #34495e;
+            font-size: 1.3rem;
+        }
+
+        /* BOX CONSEGNA ESERCIZIO */
+        .task-box {
+            background-color: #fcf6de; /* Derivato chiaro da #f7dd73 */
+            border: 2px solid #756f63;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .task-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .task-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #34495e;
+        }
+
+        .task-desc {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .index-category {
+            font-size: 1.4rem;
+            border-bottom: 2px dotted #34495e;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+
+        .index-list {
+            list-style: none;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        .index-list li {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .index-list li::before {
+            content: '•';
+            color: #c0392b;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* BOX BENCHMARK */
+        .benchmark-box {
+            background-color: #eaf2f8; /* Derivato da #aed6f1 */
+            border: 2px solid #34495e;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .benchmark-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .benchmark-title {
+            font-size: 1.7rem;
+            text-transform: uppercase;
+            color: #34495e;
+            margin-bottom: 5px;
+        }
+
+        .benchmark-subtitle {
+            font-size: 1.2rem;
+            color: #7fb088;
+            font-weight: 700;
+        }
+
+        .bench-table th {
+            background-color: #7fb088;
+            color: #34495e;
+            font-size: 1.05rem;
+        }
+
+        .bench-table td {
+            font-size: 1rem;
+            background-color: #ffffff;
+        }
+
+        .bench-table td:nth-child(2) {
+            font-weight: 700;
+            text-align: center;
+            color: #34495e;
+        }
+
+        /* FIRMA DIDATTICA */
+        .footer-signature {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            opacity: 0.85;
+        }
+
+        .footer-line1 {
+            font-family: 'Playfair Display', serif;
+            color: #34495e;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .footer-line2 {
+            font-family: 'Cabin', sans-serif;
+            color: #2e2e2e;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.2rem; }
+            .card-content { padding: 25px; }
+            .task-box { padding: 25px; }
+            .bench-table th, .bench-table td { padding: 10px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="page-header">
+        <div class="badge-top">ESERCITAZIONE GUIDATA</div>
+        <h1 class="main-title">ANALISI DI BILANCIO</h1>
+    </div>
+
+    <!-- ==========================================
+         ESERCIZIO 1: GenuSweet S.p.A.
+         ========================================== -->
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-band-red"></div>
+            <div class="card-content">
+                <h2 class="section-title">1. La GenuSweet S.p.A.</h2>
+                <p class="intro-text">
+                    La GenuSweet S.p.A. è un'impresa <strong>industriale</strong> di medie dimensioni che produce dolci artigianali destinati alla distribuzione nella GDO e nelle pasticcerie specializzate. Di seguito si riporta lo stato patrimoniale riclassificato secondo criteri finanziari:
+                </p>
+
+                <div class="table-container">
+                    <div class="table-title">Stato Patrimoniale Riclassificato (Valori in €)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IMPIEGHI (Investimenti)</th>
+                                <th>Valore</th>
+                                <th>FONTI (Finanziamenti)</th>
+                                <th>Valore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Attivo corrente</strong></td>
+                                <td><strong>700.000</strong></td>
+                                <td><strong>Passività correnti</strong></td>
+                                <td><strong>400.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">disponibilità liquide</td>
+                                <td>90.000</td>
+                                <td><strong>Passività consolidate</strong></td>
+                                <td><strong>500.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">crediti</td>
+                                <td>340.000</td>
+                                <td><strong>Capitale proprio</strong></td>
+                                <td><strong>1.100.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">rimanenze</td>
+                                <td>270.000</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attivo immobilizzato</strong></td>
+                                <td><strong>1.300.000</strong></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="row-total">
+                                <td>TOTALE IMPIEGHI</td>
+                                <td>2.000.000</td>
+                                <td>TOTALE FINANZIAMENTI</td>
+                                <td>2.000.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container" style="max-width: 800px; margin: 0 auto;">
+                    <div class="table-title" style="color: #c0392b; text-align: center;">Dati Economici Integrativi</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">RICAVI DI VENDITA</th>
+                                <th style="text-align: center;">REDDITO OPERATIVO</th>
+                                <th style="text-align: center;">UTILE NETTO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">2.500.000</td>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">250.000</td>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">110.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BOX CONSEGNA ESERCIZIO 1 -->
+                <div class="task-box">
+                    <div class="task-header">
+                        <div class="task-icon">✍️</div>
+                        <h3 class="task-title">CONSEGNA ESERCIZIO</h3>
+                    </div>
+                    <p class="task-desc">
+                        Utilizzando i dati in tabella, calcola i seguenti <strong>9 indici</strong> per valutare lo stato di salute dell'azienda. Una volta calcolati, confronta i tuoi risultati con la "Tabella dei Benchmark" per commentare se la situazione è positiva o critica.
+                    </p>
+
+                    <h4 class="index-category">A. INDICI PATRIMONIALI (La Struttura)</h4>
+                    <ul class="index-list">
+                        <li>1. Indice di Rigidità degli Impieghi</li>
+                        <li>2. Indice di Autonomia Finanziaria</li>
+                    </ul>
+
+                    <h4 class="index-category">B. INDICI FINANZIARI (L'Equilibrio)</h4>
+                    <ul class="index-list">
+                        <li>3. Indice di Autocopertura delle Immobilizzazioni</li>
+                        <li>4. Indice di Copertura Globale delle Immobilizzazioni</li>
+                        <li>5. Indice di Disponibilità (Current Ratio)</li>
+                        <li>6. Indice di Liquidità Secondaria (Quick Ratio)</li>
+                    </ul>
+
+                    <h4 class="index-category">C. INDICI ECONOMICI (La Redditività)</h4>
+                    <ul class="index-list">
+                        <li>7. ROE (Return on Equity)</li>
+                        <li>8. ROI (Return on Investment)</li>
+                        <li>9. ROS (Return on Sales)</li>
+                    </ul>
+                </div>
+
+                <!-- BENCHMARK ESERCIZIO 1 -->
+                <div class="benchmark-box">
+                    <div class="benchmark-header">
+                        <div class="task-icon">📊</div>
+                        <h3 class="benchmark-title">TABELLA DEI BENCHMARK DI RIFERIMENTO</h3>
+                        <p class="benchmark-subtitle">(Settore Industriale)</p>
+                    </div>
+                    <p style="margin-bottom: 15px; text-align: center;">Usa la teoria delle dispense per commentare i risultati della GenuSweet S.p.A.</p>
+                    
+                    <div class="table-container bench-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>INDICE</th>
+                                    <th>VALORI (Benchmark)</th>
+                                    <th>COMMENTO E SIGNIFICATO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rigidità Impieghi</td>
+                                    <td>40% - 60%</td>
+                                    <td>Nelle industrie è normale che sia alta: servono fabbriche e macchinari pesanti per produrre.</td>
+                                </tr>
+                                <tr>
+                                    <td>Autonomia Finanziaria</td>
+                                    <td>30% - 50%</td>
+                                    <td>Indica solidità. Se è sotto il 30%, l'azienda dipende troppo dalle banche.</td>
+                                </tr>
+                                <tr>
+                                    <td>Autocopertura Immob.</td>
+                                    <td>0,7 - 1,0</td>
+                                    <td>Se è &lt; 1 significa che i soci da soli non riescono a pagare tutti i macchinari (normale nelle grandi industrie).</td>
+                                </tr>
+                                <tr>
+                                    <td>Copertura Globale</td>
+                                    <td>> 1,0</td>
+                                    <td>Fondamentale. Capitale Proprio + Debiti a lungo devono coprire le Immobilizzazioni.</td>
+                                </tr>
+                                <tr>
+                                    <td>Current Ratio</td>
+                                    <td>1,5 - 2,0</td>
+                                    <td>L'attivo corrente deve essere superiore ai debiti a breve per stare tranquilli.</td>
+                                </tr>
+                                <tr>
+                                    <td>Quick Ratio</td>
+                                    <td>> 1,0</td>
+                                    <td>Indica se l'azienda può pagare i debiti anche se non vende subito la merce in magazzino.</td>
+                                </tr>
+                                <tr>
+                                    <td>ROE</td>
+                                    <td>8% - 10%</td>
+                                    <td>Indica quanto rende l'investimento ai proprietari.</td>
+                                </tr>
+                                <tr>
+                                    <td>ROI</td>
+                                    <td>10% - 14%</td>
+                                    <td>Indica quanto rende l'attività caratteristica rispetto al capitale investito.</td>
+                                </tr>
+                                <tr>
+                                    <td>ROS</td>
+                                    <td>4% - 8%</td>
+                                    <td>Indica il margine di guadagno su ogni vendita.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         ESERCIZIO 2: Emporio Primizie S.r.l.
+         ========================================== -->
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-band-purple"></div>
+            <div class="card-content">
+                <h2 class="section-title">2. L’Emporio Primizie S.r.l.</h2>
+                <p class="intro-text">
+                    L’Emporio Primizie S.r.l. è un’impresa <strong>commerciale</strong> di medie dimensioni che vende prodotti alimentari e articoli per la casa. Negli ultimi anni ha effettuato investimenti significativi in locali, arredi e attrezzature per rinnovare i suoi punti vendita. Di seguito si riporta lo stato patrimoniale riclassificato:
+                </p>
+
+                <div class="table-container">
+                    <div class="table-title">Stato Patrimoniale Riclassificato (Valori in €)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IMPIEGHI (Investimenti)</th>
+                                <th>Valore</th>
+                                <th>FONTI (Finanziamenti)</th>
+                                <th>Valore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Attivo corrente</strong></td>
+                                <td><strong>500.000</strong></td>
+                                <td><strong>Passività correnti</strong></td>
+                                <td><strong>600.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">disponibilità liquide</td>
+                                <td>40.000</td>
+                                <td><strong>Passività consolidate</strong></td>
+                                <td><strong>300.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">crediti</td>
+                                <td>210.000</td>
+                                <td><strong>Capitale proprio</strong></td>
+                                <td><strong>600.000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="sub-item">rimanenze</td>
+                                <td>250.000</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attivo immobilizzato</strong></td>
+                                <td><strong>1.000.000</strong></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="row-total">
+                                <td>TOTALE IMPIEGHI</td>
+                                <td>1.500.000</td>
+                                <td>TOTALE FINANZIAMENTI</td>
+                                <td>1.500.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container" style="max-width: 800px; margin: 0 auto;">
+                    <div class="table-title" style="color: #c0392b; text-align: center;">Dati Economici Integrativi</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align: center;">RICAVI DI VENDITA</th>
+                                <th style="text-align: center;">REDDITO OPERATIVO</th>
+                                <th style="text-align: center;">UTILE NETTO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">3.000.000</td>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">120.000</td>
+                                <td style="text-align: center; font-size: 1.25rem; font-weight: 600;">60.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BOX CONSEGNA ESERCIZIO 2 -->
+                <div class="task-box">
+                    <div class="task-header">
+                        <div class="task-icon">✍️</div>
+                        <h3 class="task-title">CONSEGNA ESERCIZIO</h3>
+                    </div>
+                    <p class="task-desc">
+                        Utilizzando i dati in tabella, calcola i seguenti <strong>9 indici</strong>. Dopo il calcolo, confronta i risultati con la "Tabella dei Benchmark" applicata alle imprese commerciali e commenta le criticità emerse (prestando attenzione ai recenti investimenti in immobili).
+                    </p>
+
+                    <h4 class="index-category">A. INDICI PATRIMONIALI (La Struttura)</h4>
+                    <ul class="index-list">
+                        <li>1. Indice di Rigidità degli Impieghi</li>
+                        <li>2. Indice di Autonomia Finanziaria</li>
+                    </ul>
+
+                    <h4 class="index-category">B. INDICI FINANZIARI (L'Equilibrio)</h4>
+                    <ul class="index-list">
+                        <li>3. Indice di Autocopertura delle Immobilizzazioni</li>
+                        <li>4. Indice di Copertura Globale delle Immobilizzazioni</li>
+                        <li>5. Indice di Disponibilità (Current Ratio)</li>
+                        <li>6. Indice di Liquidità Secondaria (Quick Ratio)</li>
+                    </ul>
+
+                    <h4 class="index-category">C. INDICI ECONOMICI (La Redditività)</h4>
+                    <ul class="index-list">
+                        <li>7. ROE (Return on Equity)</li>
+                        <li>8. ROI (Return on Investment)</li>
+                        <li>9. ROS (Return on Sales)</li>
+                    </ul>
+                </div>
+
+                <!-- BENCHMARK ESERCIZIO 2 -->
+                <div class="benchmark-box">
+                    <div class="benchmark-header">
+                        <div class="task-icon">📊</div>
+                        <h3 class="benchmark-title">TABELLA DEI BENCHMARK DI RIFERIMENTO</h3>
+                        <p class="benchmark-subtitle" style="color: #d2b4de;">(Applicazione al Settore Commerciale)</p>
+                    </div>
+                    <p style="margin-bottom: 15px; text-align: center;">Usa i valori standard delle dispense, tenendo a mente le specificità del settore commerciale per L'Emporio Primizie S.r.l.</p>
+                    
+                    <div class="table-container bench-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="background-color: #d2b4de; color: #34495e;">INDICE</th>
+                                    <th style="background-color: #d2b4de; color: #34495e;">VALORI (Benchmark Teorico)</th>
+                                    <th style="background-color: #d2b4de; color: #34495e;">COMMENTO E ADATTAMENTO AL COMMERCIO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rigidità Impieghi</td>
+                                    <td>20% - 40%</td>
+                                    <td>La teoria ammette valori più bassi nel commercio rispetto all'industria, poiché servono meno impianti e più merci in magazzino.</td>
+                                </tr>
+                                <tr>
+                                    <td>Autonomia Finanziaria</td>
+                                    <td>30% - 50%</td>
+                                    <td>Il parametro teorico di sicurezza non cambia: serve capitale proprio adeguato per non dipendere dai terzi.</td>
+                                </tr>
+                                <tr>
+                                    <td>Autocopertura Immob.</td>
+                                    <td>0,7 - 1,0</td>
+                                    <td>Il parametro standard resta valido. Essendo le immobilizzazioni minori, spesso si avvicina a 1 o lo supera.</td>
+                                </tr>
+                                <tr>
+                                    <td>Copertura Globale</td>
+                                    <td>> 1,0</td>
+                                    <td>Regola d'oro inderogabile: le attività fisse non si finanziano mai con debiti a breve scadenza!</td>
+                                </tr>
+                                <tr>
+                                    <td>Current Ratio</td>
+                                    <td>1,5 - 2,0</td>
+                                    <td>Parametro teorico ideale. Nel commercio (alta rotazione) un valore leggermente inferiore (es. 1,2 - 1,5) è comunque ritenuto accettabile.</td>
+                                </tr>
+                                <tr>
+                                    <td>Quick Ratio</td>
+                                    <td>> 1,0</td>
+                                    <td>Parametro teorico di sicurezza. Indica la capacità di pagare i fornitori senza dover liquidare tutto il magazzino.</td>
+                                </tr>
+                                <tr>
+                                    <td>ROE</td>
+                                    <td>8% - 10%</td>
+                                    <td>Il rendimento atteso dagli investitori non cambia rispetto agli standard generali.</td>
+                                </tr>
+                                <tr>
+                                    <td>ROI</td>
+                                    <td>10% - 14%</td>
+                                    <td>La redditività dell'investimento operativo deve rispettare i parametri di riferimento ottimali (spesso trainata dagli alti volumi).</td>
+                                </tr>
+                                <tr>
+                                    <td>ROS</td>
+                                    <td>4% - 8%</td>
+                                    <td>Parametro standard. Nelle imprese commerciali pure si accetta spesso il limite inferiore (attorno al 4%), puntando tutto sulle quantità vendute.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FIRMA DIDATTICA -->
+    <div class="footer-signature">
+        <div class="footer-line1">ARTE BIANCA DI NEIVE</div>
+        <div class="footer-line2">materiale didattico · prof. Mauro Becattini</div>
+    </div>
+
+</div>
+
+</body>
+</html>
